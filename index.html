@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Northstar Trade — Sign in</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrap">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="brand">
+        <span class="brand-star" aria-hidden="true">★</span>
+        <h1>Northstar<span>Trade</span></h1>
+        <p class="brand-sub">Demo Trading Simulator</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="login" role="tab" aria-selected="true">Sign in</button>
+        <button class="tab" data-tab="register" role="tab" aria-selected="false">Create demo account</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form id="login-form" class="panel active" novalidate>
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="username" required placeholder="you@example.com" />
+
+        <label for="login-password">Password</label>
+        <div class="pw-row">
+          <input id="login-password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+          <button type="button" class="pw-toggle" data-target="login-password" aria-label="Show password">👁</button>
+        </div>
+
+        <label class="check-row"><input type="checkbox" id="login-remember" /> Keep me signed in on this device</label>
+
+        <div id="login-attempts" class="attempts" hidden></div>
+        <button type="submit" class="btn primary">Sign in securely</button>
+        <p class="fineprint">5 failed attempts locks this browser for 5 minutes. Sessions expire after 30 minutes idle.</p>
+        <p class="error" id="login-error" role="alert"></p>
+      </form>
+
+      <!-- REGISTER -->
+      <form id="register-form" class="panel" novalidate>
+        <label for="reg-name">Display name</label>
+        <input id="reg-name" type="text" autocomplete="name" required placeholder="e.g. Alex Trader" />
+
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" autocomplete="email" required placeholder="you@example.com" />
+
+        <label for="reg-password">Password</label>
+        <div class="pw-row">
+          <input id="reg-password" type="password" autocomplete="new-password" required placeholder="Choose a strong password" />
+          <button type="button" class="pw-toggle" data-target="reg-password" aria-label="Show password">👁</button>
+        </div>
+
+        <ul class="pw-rules" id="pw-rules" aria-live="polite">
+          <li data-rule="len">At least 12 characters</li>
+          <li data-rule="upper">One uppercase letter (A–Z)</li>
+          <li data-rule="lower">One lowercase letter (a–z)</li>
+          <li data-rule="digit">One number (0–9)</li>
+          <li data-rule="special">One special character (!@#$…)</li>
+          <li data-rule="common">Not a commonly used password</li>
+        </ul>
+
+        <label for="reg-confirm">Confirm password</label>
+        <input id="reg-confirm" type="password" autocomplete="new-password" required placeholder="Repeat password" />
+
+        <label class="check-row">
+          <input type="checkbox" id="reg-terms" />
+          I understand this is a <strong>simulated demo platform</strong> — no real money is traded or deposited.
+        </label>
+
+        <button type="submit" class="btn primary">Create demo account</button>
+        <p class="error" id="reg-error" role="alert"></p>
+      </form>
+
+      <p class="auth-foot">Northstar Trade is a paper-trading simulator. Prices are simulated. Not investment advice.</p>
+    </section>
+  </main>
+<script src="js/auth.js"></script>
+</body>
+</html>
